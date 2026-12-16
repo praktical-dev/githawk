@@ -11,7 +11,7 @@ import { NEW_IDS, OLD_ID, offersMove } from './publisherMove';
  * Under either new identifier it does nothing.
  */
 export class PublisherMoveNotice {
-    private static readonly HOW_TO = 'https://github.com/kfirzvi-com/githawk#install';
+    private static readonly HOW_TO = 'https://github.com/praktical-dev/githawk#install';
 
     static appliesTo(extensionId: string): boolean {
         return offersMove(extensionId);
