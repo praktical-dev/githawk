@@ -9,6 +9,8 @@ All notable changes to GitHawk are documented here, following
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-16
+
 ### Added
 
 - **A rating request, asked once.** After the graph has been opened on 7
