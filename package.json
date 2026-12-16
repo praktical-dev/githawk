@@ -11,10 +11,10 @@
   "homepage": "https://githawk.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kfirzvi-com/githawk.git"
+    "url": "https://github.com/praktical-dev/githawk.git"
   },
   "bugs": {
-    "url": "https://github.com/kfirzvi-com/githawk/issues"
+    "url": "https://github.com/praktical-dev/githawk/issues"
   },
   "keywords": [
     "git",

@@ -558,7 +558,7 @@ After a week or so of use, GitHawk asks once (twice at most, if you pick "Later"
 ## Contributing
 
 Bug reports and pull requests are welcome —
-[issues](https://github.com/kfirzvi-com/githawk/issues).
+[issues](https://github.com/praktical-dev/githawk/issues).
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the architecture, how to run it locally,
 and how the three tiers of tests work.
 
@@ -568,7 +568,7 @@ GitHawk is built by **Praktical**, the company behind a small family of develope
 Our other products:
 
 - **[GitGrit](https://gitgrit.dev)**: define your engineering standards as code, and see how every repository measures up.
-- **[HermiTile](https://github.com/kfirzvi-com/hermitile)**: layouts for VS Code's panels, switched from the keyboard.
+- **[HermiTile](https://github.com/praktical-dev/hermitile)**: layouts for VS Code's panels, switched from the keyboard.
 
 ## Licence
 
