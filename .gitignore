@@ -11,3 +11,8 @@ test-results/
 
 # Harness dump of a real repository
 src/presentation/webview/dev-graph.json
+
+# Local secrets never go in git; the examples may.
+.env
+.env.*
+!.env.example
