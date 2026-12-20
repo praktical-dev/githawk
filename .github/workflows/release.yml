@@ -81,6 +81,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.channel != 'none'
     uses: ./.github/workflows/ci.yml
+    secrets: inherit
 
   # One package, built once, published to each registry by a job of its own.
   #
