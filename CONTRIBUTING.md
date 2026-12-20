@@ -243,30 +243,32 @@ Both registries index asynchronously — Open VSX takes a couple of minutes and
 the Marketplace rather longer, so "not there yet" right after a successful
 publish is normal.
 
-Two channels on one number line:
+Two channels on one number line, both started by a tag. A push to `main` runs CI
+and the GitGrit check and publishes nothing.
 
 | Version | Channel | Triggered by |
 | --- | --- | --- |
 | `X.Y.0` | stable | pushing the tag `vX.Y.0` |
-| `X.Y.<commits>` | pre-release | pushing to `main` |
+| `X.Y.N` (N > 0) | pre-release | pushing the tag `vX.Y.N` |
 
-Patch `0` is reserved for stable and every other patch is a pre-release build, so
-no version is ever published on both channels — which the Marketplace forbids,
-and enforces by refusing to reissue a version at all. The pre-release number is
-the repository's commit count, and is never committed back to `main`: the commit
-is the identity of a build, the number only has to sort.
+Patch `0` is reserved for stable and every other patch is a pre-release, so no
+version is ever published on both channels — which the Marketplace forbids, and
+enforces by refusing to reissue a version at all. The Release workflow refuses a
+tag that isn't higher than every version already published (it asks Open VSX),
+before anything is built.
 
-Cutting a stable release means bumping `package.json` to `X.Y.0`, dating its
-CHANGELOG section, and pushing the commit and its tag **together**:
+A pre-release takes the next number on `package.json`'s `X.Y` line:
 
 ```bash
-git push --atomic origin main vX.Y.0
+git tag v0.13.115 && git push origin v0.13.115
 ```
 
-Atomically because the workflow checks whether `HEAD` carries a tag: it must not
-see the commit arrive on `main` before the tag exists, or it will publish that
-commit as a pre-release and take a number higher than the stable one, locking the
-stable version out for good.
+Cutting a stable release means bumping `package.json` to `X.Y.0`, dating its
+CHANGELOG section, merging that, then tagging the merge commit:
+
+```bash
+git tag vX.Y.0 && git push origin vX.Y.0
+```
 
 To try a build locally without publishing anything:
 
