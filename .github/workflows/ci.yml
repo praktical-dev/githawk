@@ -1,12 +1,14 @@
 name: CI
 
-# Runs on every pull request, and is called by Release so that nothing reaches
+# Runs on every pull request and push to main, and is called by Release so that nothing reaches
 # the Marketplace without having passed all three test tiers on the exact
 # commit being published. A Marketplace version cannot be withdrawn once it is
 # up — only superseded — so the gate has to be on the merge commit, not on
 # whatever happened to be in someone's working tree.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_call:
 
 concurrency:
